@@ -17,9 +17,7 @@ def test_delete_item():
     assert response.status_code == 204
 
     response = client.get("/items")
-    assert all(
-        item["id"] != item_id for item in response.json()
-    )
+    assert all(item["id"] != item_id for item in response.json())
 
     response = client.delete(f"/items/{item_id}")
     assert response.status_code == 404
