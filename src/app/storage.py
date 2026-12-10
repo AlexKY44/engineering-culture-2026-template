@@ -46,7 +46,7 @@ class ItemStorage:
         self._items[item_id] = updated_item
 
         return updated_item
-    
+
     def clear(self) -> None:
         self._items.clear()
         self._next_id = 1
