@@ -70,6 +70,7 @@ def _delivery_cost(total, region):
     if region == "national":
         return 0 if total > DELIVERY_THRESHOLD else NATIONAL_DELIVERY
 
+    # Невідомий регіон обробляємо за міжнародним тарифом.
     return REDUCED_INTERNATIONAL_DELIVERY if total > DELIVERY_THRESHOLD else INTERNATIONAL_DELIVERY
 
 

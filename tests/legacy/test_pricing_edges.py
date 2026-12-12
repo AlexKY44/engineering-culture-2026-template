@@ -1,3 +1,4 @@
+import pytest
 from legacy.pricing import calculate_order_total
 
 
@@ -105,14 +106,13 @@ def test_welcome_promo():
     assert calculate_order_total(items, "regular", "WELCOME", "local") == 190.0
 
 
-def test_spring_promo_at_300():
-    items = [{"price": 300, "quantity": 1}]
-    assert calculate_order_total(items, "regular", "SPRING", "local") == 300.0
-
-
-def test_spring_promo_above_300():
-    items = [{"price": 400, "quantity": 1}]
-    assert calculate_order_total(items, "regular", "SPRING", "local") == 350.0
+@pytest.mark.parametrize(
+    ("price", "expected"),
+    [(300, 300.0), (301, 251.0), (400, 350.0)],
+)
+def test_spring_promo_boundary(price, expected):
+    items = [{"price": price, "quantity": 1}]
+    assert calculate_order_total(items, "regular", "SPRING", "local") == expected
 
 
 def test_unknown_promo():
@@ -156,3 +156,8 @@ def test_multiple_order_lines():
 def test_total_is_rounded():
     items = [{"price": 10.123, "quantity": 1}]
     assert calculate_order_total(items, "regular", None, "local") == 10.12
+
+
+def test_unknown_region_uses_international_delivery():
+    items = [{"price": 800, "quantity": 1}]
+    assert calculate_order_total(items, "unknown", None, "unknown") == 950.0
