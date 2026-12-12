@@ -1,4 +1,3 @@
-
 from legacy.pricing import calculate_order_total
 
 
