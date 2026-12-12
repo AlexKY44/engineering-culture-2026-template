@@ -1,3 +1,5 @@
+[![CI](https://github.com/AlexKY44/engineering-culture-2026-template/actions/workflows/ci.yml/badge.svg)](https://github.com/AlexKY44/engineering-culture-2026-template/actions/workflows/ci.yml)
+
 # Сервіс бронювання аудиторій
 
 Веб-сервіс на FastAPI для обліку та бронювання навчальних аудиторій. Допомагає студентам, викладачам і адміністраторам переглядати список заявок на бронювання, створювати нові бронювання зі статусом обробки (`new`, `in_progress`, `done`) та перевіряти стан доступності сервісу через HTTP API.
