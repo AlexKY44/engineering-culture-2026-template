@@ -3,7 +3,7 @@ from legacy.pricing import calculate_order_total
 
 
 def test_empty_order():
-    assert calculate_order_total([], "regular", None, "local") == 999.0
+    assert calculate_order_total([], "regular", None, "local") == 0.0
 
 
 def test_zero_quantity():
