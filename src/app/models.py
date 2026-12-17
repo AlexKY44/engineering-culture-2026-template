@@ -14,7 +14,7 @@ class ItemStatus(str, Enum):
 
 class ItemCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
-    description: str = ""
+    description: str = Field(default="", max_length=1000)
     status: ItemStatus = ItemStatus.new
 
 
@@ -25,7 +25,7 @@ class Item(ItemCreate):
 
 class ItemUpdate(BaseModel):
     title: str | None = Field(default=None, min_length=1, max_length=200)
-    description: str | None = None
+    description: str | None = Field(default=None, max_length=1000)
     status: ItemStatus | None = None
 
     @field_validator("title", "description", "status")
