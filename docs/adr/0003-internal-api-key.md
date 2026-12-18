@@ -2,7 +2,7 @@
 
 ## Статус
 
-Accepted, 18.12.2026.
+Accepted, 18.12.2026, https://github.com/AlexKY44/engineering-culture-2026-template/pull/37
 
 ## Контекст
 
