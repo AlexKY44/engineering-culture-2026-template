@@ -11,6 +11,7 @@ from app.config import settings
 from app.metrics import get_metrics, record_request
 from app.models import Item, ItemCreate, ItemStatus, ItemUpdate
 from app.observability import log_event
+from app.reports import router as reports_router
 from app.storage import storage
 from app.summary import router as summary_router
 
@@ -23,6 +24,7 @@ log_event(
 )
 
 app.include_router(summary_router)
+app.include_router(reports_router)
 
 
 @app.middleware("http")
